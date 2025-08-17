@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Class Buddy</title>
+    <!-- Load React and Babel -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      body { font-family: sans-serif; text-align: center; padding-top: 2rem; }
+      h2 { color: #2a6f97; }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      // The code from App.js and index.js is combined here.
+      // Note: 'import' and 'export' statements are removed as React and ReactDOM are now global.
+
+      const { useState, useEffect } = React;
+
+      function App() {
+        const [message, setMessage] = useState('Loading...');
+
+        useEffect(() => {
+          fetch('http://localhost:8000')
+            .then(response => {
+              if (!response.ok) {
+                throw new Error('Network response was not ok');
+              }
+              return response.json();
+            })
+            .then(data => {
+              setMessage(data.message);
+            })
+            .catch(error => {
+              setMessage('Failed to load message from backend. Is the backend server running?');
+              console.error('Fetch error:', error);
+            });
+        }, []);
+
+        return (
+          <div className="App">
+            <header className="App-header">
+              <h1>Smart Class Buddy</h1>
+              <p>Message from Backend:</p>
+              <h2>{message}</h2>
+            </header>
+          </div>
+        );
+      }
+
+      // The code from index.js
+      const container = document.getElementById('root');
+      const root = ReactDOM.createRoot(container);
+      root.render(
+        <React.StrictMode>
+          <App />
+        </React.StrictMode>
+      );
+    </script>
+  </body>
+</html>

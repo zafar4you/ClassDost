@@ -1,0 +1,6 @@
+# Python dependencies will be listed here.
+# We will likely need frameworks like FastAPI and libraries for AI/ML.
+fastapi
+uvicorn
+python-dotenv
+# Placeholder for AI libraries e.g. transformers, torch
